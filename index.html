@@ -1,0 +1,846 @@
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Globerto — Private AI Travel Concierge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+
+<!-- Structured Data for SEO -->
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"TravelDestination",
+  "name":"Santorini, Greece",
+  "url":"https://globerto.com/destinations/santorini",
+  "description":"Luxury island escapes with private villas and curated experiences",
+  "aggregateRating":{
+    "@type":"AggregateRating",
+    "ratingValue":"4.9",
+    "reviewCount":"128"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"TravelDestination",
+  "name":"Amalfi Coast, Italy",
+  "url":"https://globerto.com/destinations/amalfi",
+  "description":"Cliffside luxury resorts, private yacht charters, and authentic Italian coastal living",
+  "aggregateRating":{
+    "@type":"AggregateRating",
+    "ratingValue":"4.9",
+    "reviewCount":"215"
+  }
+}
+</script>
+
+<style>
+  body {
+    font-family: 'DM Sans', sans-serif;
+  }
+  h1, h2, h3, h4, h5, h6, .font-serif {
+    font-family: 'Playfair Display', serif;
+  }
+  
+  iconify-icon {
+    stroke-width: 1.5;
+  }
+
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes slideInLeft { from { opacity: 0; transform: translateX(-50px); } to { opacity: 1; transform: translateX(0); } }
+  @keyframes slideInRight { from { opacity: 0; transform: translateX(50px); } to { opacity: 1; transform: translateX(0); } }
+  @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-10px); } }
+  
+  .parallax-bg {
+    background-attachment: fixed;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
+
+  /* Custom Scrollbar for Drawer */
+  .ai-scroll::-webkit-scrollbar { width: 6px; }
+  .ai-scroll::-webkit-scrollbar-track { background: transparent; }
+  .ai-scroll::-webkit-scrollbar-thumb { background: #8A9BB0; border-radius: 10px; }
+</style>
+</head>
+
+<body class="min-h-screen bg-[#001730] text-[#F8F5EE] antialiased">
+
+<!-- App Shell -->
+<div class="relative backdrop-blur-none selection:bg-[#f2a900] selection:text-[#001730]">
+
+  <!-- Navigation -->
+  <header class="sticky top-0 z-30 w-full transition-all duration-300 bg-[#001730]/95 backdrop-blur border-b border-[#8A9BB0]/20">
+    <div class="sm:px-6 lg:px-8 max-w-7xl mx-auto px-4 py-4">
+      <div class="flex items-center justify-between">
+        <a href="#" class="inline-flex items-center gap-2 text-2xl font-serif text-[#F8F5EE] tracking-tight">
+          <iconify-icon icon="solar:globus-linear" class="text-[#f2a900]" width="28" height="28"></iconify-icon>
+          Globerto
+        </a>
+        <nav class="hidden items-center gap-8 md:flex">
+          <a href="#" class="text-sm font-medium text-[#F8F5EE]/80 hover:text-[#f2a900] transition-colors">Destinations</a>
+          <a href="#" class="text-sm font-medium text-[#F8F5EE]/80 hover:text-[#f2a900] transition-colors">Experiences</a>
+          <a href="#" class="text-sm font-medium text-[#F8F5EE]/80 hover:text-[#f2a900] transition-colors">Stories</a>
+          <a href="#" class="text-sm font-medium text-[#F8F5EE]/80 hover:text-[#f2a900] transition-colors">About</a>
+        </nav>
+        <div class="flex items-center gap-4">
+          <button class="hidden text-sm font-medium text-[#F8F5EE]/80 hover:text-[#f2a900] md:block transition-colors">Sign In</button>
+          <button class="hidden text-sm font-medium text-[#F8F5EE]/80 hover:text-[#f2a900] md:block transition-colors">Advertise</button>
+          <button onclick="document.dispatchEvent(new CustomEvent('globerto:ai:open'))" class="inline-flex items-center gap-2 rounded-full bg-[#f2a900] px-5 py-2.5 text-sm font-medium text-[#001730] hover:bg-[#d99700] transition-colors shadow-lg hover:shadow-[#f2a900]/20">
+            <iconify-icon icon="solar:magic-stick-3-linear" width="18" height="18"></iconify-icon>
+            <span class="">Ask AI</span>
+          </button>
+          <!-- Mobile Menu -->
+          <button class="md:hidden text-[#F8F5EE]">
+             <iconify-icon icon="solar:hamburger-menu-linear" width="28" height="28"></iconify-icon>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <main class="relative sm:px-6 lg:px-8 max-w-7xl mt-8 mx-auto px-4">
+    <section class="relative overflow-hidden group animate-fade-in py-12 lg:py-20" style="animation: fadeIn 0.8s ease-out;">
+      <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-10 items-center">
+        <!-- Left column -->
+        <div class="order-2 lg:order-1 lg:col-span-7 animate-slide-in-left" style="animation: slideInLeft 0.8s ease-out 0.2s backwards;">
+          <div class="max-w-2xl">
+            <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-[#f2a900]/30 bg-[#f2a900]/10 px-4 py-1.5 text-xs font-medium text-[#f2a900] backdrop-blur transition-all duration-300">
+              <span class="flex items-center justify-center animate-pulse">
+                <iconify-icon icon="solar:stars-linear" width="16" height="16"></iconify-icon>
+              </span>
+              Your Private AI Travel Concierge
+            </div>
+
+            <h1 class="text-5xl sm:text-6xl lg:text-7xl font-serif text-[#F8F5EE] tracking-tight leading-[1.1]" style="animation: 0.8s ease-out 0.4s 1 normal backwards running fadeInUp;">
+              Discover Your World, <br><span class="text-[#f2a900] italic font-medium">Curated by AI.</span>
+            </h1>
+
+            <p class="mt-6 max-w-lg text-lg text-[#8A9BB0] font-light animate-fade-in-up" style="animation: fadeInUp 0.8s ease-out 0.6s backwards;">
+              Experience the pinnacle of luxury travel. Let Globerto, your intelligent concierge, craft a seamless, highly personalized journey to the world's most iconic destinations.
+            </p>
+
+            <!-- Hero AI Prompt -->
+            <div class="mt-10 animate-fade-in-up" style="animation: fadeInUp 0.8s ease-out 0.8s backwards">
+              <div class="relative group">
+                <div class="absolute -inset-0.5 bg-gradient-to-r from-[#f2a900] to-[#d99700] rounded-full blur opacity-20 group-hover:opacity-40 transition duration-500"></div>
+                <div class="relative flex items-center bg-[#F8F5EE] rounded-full shadow-2xl p-1.5">
+                  <div class="pl-4 text-[#8A9BB0]">
+                    <iconify-icon icon="solar:chat-round-dots-linear" width="24" height="24"></iconify-icon>
+                  </div>
+                  <input type="text" id="globerto-hero-search" placeholder="Ask Globerto AI about destinations, itineraries or travel advice..." class="w-full bg-transparent text-[#001730] px-4 py-3 focus:outline-none placeholder:text-[#8A9BB0]/70 text-sm md:text-base">
+                  <button onclick="handleHeroSearch()" class="flex-shrink-0 bg-[#f2a900] text-[#001730] px-6 py-3 rounded-full font-medium hover:bg-[#d99700] transition-colors flex items-center gap-2">
+                    <span class="hidden sm:block">Ask AI</span>
+                    <iconify-icon icon="solar:arrow-right-linear" width="20" height="20"></iconify-icon>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Prompt Chips -->
+              <div class="flex flex-wrap gap-2 mt-4 items-center">
+                <span class="text-xs text-[#8A9BB0]">Try:</span>
+                <button onclick="fillHeroSearch('Maldives 7-day itinerary')" class="text-xs text-[#8A9BB0] border border-[#8A9BB0]/30 rounded-full px-3 py-1.5 hover:border-[#f2a900] hover:text-[#f2a900] transition-colors">"Maldives 7-day"</button>
+                <button onclick="fillHeroSearch('Private villa Amalfi Coast')" class="text-xs text-[#8A9BB0] border border-[#8A9BB0]/30 rounded-full px-3 py-1.5 hover:border-[#f2a900] hover:text-[#f2a900] transition-colors">"Private villa Amalfi Coast"</button>
+                <button onclick="fillHeroSearch('Kyoto luxury ryokan stays')" class="text-xs text-[#8A9BB0] border border-[#8A9BB0]/30 rounded-full px-3 py-1.5 hover:border-[#f2a900] hover:text-[#f2a900] transition-colors">"Kyoto luxury ryokan"</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Metrics strip -->
+          <div class="mt-14 grid grid-cols-2 gap-6 sm:grid-cols-3 animate-fade-in-up border-t border-[#8A9BB0]/20 pt-8" style="animation: fadeInUp 0.8s ease-out 1s backwards;">
+            <div class="group">
+              <div class="text-xs font-medium text-[#8A9BB0] uppercase tracking-wider mb-1">Destinations</div>
+              <div class="text-3xl font-serif text-[#F8F5EE] tracking-tight group-hover:text-[#f2a900] transition-colors duration-300">120+</div>
+            </div>
+            <div class="group">
+              <div class="text-xs font-medium text-[#8A9BB0] uppercase tracking-wider mb-1">Members</div>
+              <div class="text-3xl font-serif text-[#F8F5EE] tracking-tight group-hover:text-[#f2a900] transition-colors duration-300">50K+</div>
+            </div>
+            <div class="group">
+              <div class="text-xs font-medium text-[#8A9BB0] uppercase tracking-wider mb-1">Avg Rating</div>
+              <div class="text-3xl font-serif text-[#F8F5EE] tracking-tight group-hover:text-[#f2a900] transition-colors duration-300 flex items-center gap-2">
+                4.9/5
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right column -->
+        <div class="order-1 lg:order-2 lg:col-span-5 flex justify-center lg:justify-end animate-slide-in-right" style="animation: slideInRight 0.8s ease-out 0.4s backwards;">
+          <div class="relative w-full max-w-md aspect-square rounded-full overflow-hidden shadow-[0_0_50px_rgba(242,169,0,0.15)] group">
+            <img src="https://images.unsplash.com/photo-1544413660-299165566b1d?auto=format&amp;fit=crop&amp;q=80&amp;w=1600" alt="Cinematic luxury travel destination" loading="lazy" class="w-full h-full object-cover scale-105 group-hover:scale-100 transition-transform duration-[2s] ease-out">
+            <!-- Navy Vignette -->
+            <div class="absolute inset-0 rounded-full shadow-[inset_0_0_80px_60px_#001730] pointer-events-none"></div>
+            <!-- Decorative ring -->
+            <div class="absolute inset-0 rounded-full border border-[#f2a900]/20 scale-[0.95] pointer-events-none"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features / Modern Journeys -->
+    <section class="sm:p-10 bg-[#F8F5EE] text-[#001730] max-w-7xl border border-[#8A9BB0]/20 rounded-3xl mt-24 shadow-2xl" style="animation: slideUp 0.8s ease-out">
+      <div class="text-center mb-12">
+        <span class="text-xs font-medium text-[#8A9BB0] uppercase tracking-wider">Features built for modern journeys</span>
+        <h2 class="text-4xl lg:text-5xl font-serif tracking-tight mt-3">
+          Elevate Your Travel Experience
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-10 items-stretch">
+        <!-- Left: Feature grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6" style="animation: fadeInLeft 0.8s ease-out 0.3s both">
+          
+          <!-- Feature 1 -->
+          <article class="bg-white border border-[#8A9BB0]/20 rounded-2xl p-6 hover:shadow-xl transition-all duration-300 hover:-translate-y-1 group relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-1 h-full bg-[#f2a900] scale-y-0 group-hover:scale-y-100 transition-transform duration-300 origin-top"></div>
+            <div class="inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#F8F5EE] text-[#f2a900] mb-4 group-hover:bg-[#001730] transition-colors duration-300">
+              <iconify-icon icon="solar:route-linear" width="24" height="24"></iconify-icon>
+            </div>
+            <h3 class="text-xl font-serif tracking-tight mb-2">Personalised Itineraries</h3>
+            <p class="text-sm text-[#8A9BB0] leading-relaxed">
+              Share your preferences and Globerto designs flexible luxury journeys that adapt perfectly to your pace and budget.
+            </p>
+          </article>
+
+          <!-- Feature 2 -->
+          <article class="bg-white border border-[#8A9BB0]/20 rounded-2xl p-6 hover:shadow-xl transition-all duration-300 hover:-translate-y-1 group relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-1 h-full bg-[#f2a900] scale-y-0 group-hover:scale-y-100 transition-transform duration-300 origin-top"></div>
+            <div class="inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#F8F5EE] text-[#f2a900] mb-4 group-hover:bg-[#001730] transition-colors duration-300">
+              <iconify-icon icon="solar:radar-linear" width="24" height="24"></iconify-icon>
+            </div>
+            <h3 class="text-xl font-serif tracking-tight mb-2">Live Local Updates</h3>
+            <p class="text-sm text-[#8A9BB0] leading-relaxed">
+              Receive real-time AI alerts on exclusive events, weather shifts, and priority bookings so you’re always ahead.
+            </p>
+          </article>
+
+          <!-- Feature 3 -->
+          <article class="bg-white border border-[#8A9BB0]/20 rounded-2xl p-6 hover:shadow-xl transition-all duration-300 hover:-translate-y-1 group relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-1 h-full bg-[#f2a900] scale-y-0 group-hover:scale-y-100 transition-transform duration-300 origin-top"></div>
+            <div class="inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#F8F5EE] text-[#f2a900] mb-4 group-hover:bg-[#001730] transition-colors duration-300">
+              <iconify-icon icon="solar:shield-check-linear" width="24" height="24"></iconify-icon>
+            </div>
+            <h3 class="text-xl font-serif tracking-tight mb-2">Vetted Local Experts</h3>
+            <p class="text-sm text-[#8A9BB0] leading-relaxed">
+              Travel exclusively with elite guides, staying in handpicked resorts backed by uncompromising standards.
+            </p>
+          </article>
+
+          <!-- Feature 4 -->
+          <article class="bg-white border border-[#8A9BB0]/20 rounded-2xl p-6 hover:shadow-xl transition-all duration-300 hover:-translate-y-1 group relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-1 h-full bg-[#f2a900] scale-y-0 group-hover:scale-y-100 transition-transform duration-300 origin-top"></div>
+            <div class="inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#F8F5EE] text-[#f2a900] mb-4 group-hover:bg-[#001730] transition-colors duration-300">
+              <iconify-icon icon="solar:wallet-money-linear" width="24" height="24"></iconify-icon>
+            </div>
+            <h3 class="text-xl font-serif tracking-tight mb-2">Flexible Travel Plans</h3>
+            <p class="text-sm text-[#8A9BB0] leading-relaxed">
+              Lock in premium rates and dynamically adjust your itinerary through the AI without restrictive hidden fees.
+            </p>
+          </article>
+        </div>
+
+        <!-- Right: AI Highlight card -->
+        <aside class="relative h-full" style="animation: fadeInRight 0.8s ease-out 0.4s both;">
+          <div class="h-full rounded-2xl bg-[#001730] text-[#F8F5EE] p-8 flex flex-col justify-between overflow-hidden shadow-xl border border-[#8A9BB0]/20 relative">
+            
+            <div class="absolute top-0 right-0 p-4 opacity-10 pointer-events-none">
+               <iconify-icon icon="solar:magic-stick-3-linear" width="120" height="120"></iconify-icon>
+            </div>
+
+            <div class="relative z-10">
+              <div class="inline-flex items-center gap-2 rounded-full border border-[#f2a900]/30 bg-[#f2a900]/10 px-3 py-1 text-xs font-medium text-[#f2a900] mb-6">
+                <span class="h-1.5 w-1.5 rounded-full bg-[#f2a900] animate-pulse"></span>
+                AI Assistant Showcase
+              </div>
+              <h3 class="text-3xl font-serif tracking-tight mb-4">
+                Your Pocket Concierge
+              </h3>
+              
+              <!-- Mock Chat -->
+              <div class="space-y-4 my-8 text-sm">
+                <!-- User Msg -->
+                <div class="flex justify-end">
+                  <div class="bg-[#F8F5EE]/10 rounded-2xl rounded-tr-sm px-4 py-3 max-w-[85%] border border-[#F8F5EE]/10">
+                    Find me a private cliffside villa in Santorini under $3k/night, must have infinity pool.
+                  </div>
+                </div>
+                <!-- AI Msg -->
+                <div class="flex justify-start">
+                  <div class="bg-gradient-to-br from-[#f2a900]/20 to-[#f2a900]/5 rounded-2xl rounded-tl-sm px-4 py-3 max-w-[90%] border border-[#f2a900]/30 text-[#F8F5EE]">
+                    <p class="mb-2">I found 3 extraordinary options matching your criteria. The standout is <strong>Villa Eros in Oia</strong> ($2,400/night):</p>
+                    <ul class="space-y-1 text-[#F8F5EE]/80 text-xs">
+                      <li class="flex gap-1.5"><iconify-icon icon="solar:check-circle-linear" class="text-[#f2a900]"></iconify-icon> Private heated infinity pool</li>
+                      <li class="flex gap-1.5"><iconify-icon icon="solar:check-circle-linear" class="text-[#f2a900]"></iconify-icon> Unobstructed caldera views</li>
+                      <li class="flex gap-1.5"><iconify-icon icon="solar:check-circle-linear" class="text-[#f2a900]"></iconify-icon> Complimentary private chef breakfast</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="relative z-10 mt-auto pt-4 border-t border-[#8A9BB0]/20">
+              <button onclick="document.dispatchEvent(new CustomEvent('globerto:ai:open'))" class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#f2a900] text-[#001730] px-6 py-3 font-medium hover:bg-[#d99700] hover:scale-[1.02] hover:shadow-lg transition-all duration-300">
+                <iconify-icon icon="solar:chat-line-linear" width="20" height="20"></iconify-icon>
+                <span>Open AI Concierge</span>
+              </button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Curated Journeys -->
+    <section class="mt-24 pt-10" style="animation: slideUp 0.8s ease-out;">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
+        <div>
+          <span class="text-xs font-medium text-[#8A9BB0] uppercase tracking-wider">Exclusive Collections</span>
+          <h2 class="text-4xl lg:text-5xl font-serif tracking-tight mt-3 text-[#F8F5EE]">
+            Curated Journeys
+          </h2>
+        </div>
+        
+        <!-- Filter UI -->
+        <div class="flex flex-wrap gap-2 text-sm">
+          <button class="px-4 py-2 rounded-full bg-[#f2a900] text-[#001730] font-medium border border-[#f2a900]">All Regions</button>
+          <button class="px-4 py-2 rounded-full bg-[#F8F5EE]/5 text-[#F8F5EE] border border-[#F8F5EE]/20 hover:border-[#f2a900] hover:text-[#f2a900] transition-colors">Europe</button>
+          <button class="px-4 py-2 rounded-full bg-[#F8F5EE]/5 text-[#F8F5EE] border border-[#F8F5EE]/20 hover:border-[#f2a900] hover:text-[#f2a900] transition-colors">Asia</button>
+          <button class="px-4 py-2 rounded-full bg-[#F8F5EE]/5 text-[#F8F5EE] border border-[#F8F5EE]/20 hover:border-[#f2a900] hover:text-[#f2a900] transition-colors">Islands</button>
+          <button class="px-4 py-2 rounded-full bg-[#F8F5EE]/5 text-[#F8F5EE] border border-[#F8F5EE]/20 hover:border-[#f2a900] hover:text-[#f2a900] transition-colors">
+            <iconify-icon icon="solar:slider-vertical-linear" width="16" height="16" class="inline-block align-middle mr-1"></iconify-icon> Filters
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        
+        <!-- Card 1 -->
+        <article class="group bg-[#F8F5EE] rounded-2xl overflow-hidden shadow-lg border border-[#8A9BB0]/10" data-dest-id="santorini" data-region="europe" data-price="luxury">
+          <div class="relative h-64 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1570077188670-e3a8d69ac5f1?auto=format&amp;fit=crop&amp;q=80&amp;w=800" alt="Santorini coast" loading="lazy" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+            <div class="absolute inset-0 bg-gradient-to-t from-[#001730]/80 via-transparent to-transparent"></div>
+            <div class="absolute top-4 left-4 flex gap-2">
+              <span class="px-3 py-1 bg-[#001730]/80 backdrop-blur text-[#f2a900] text-xs font-medium rounded-full border border-[#f2a900]/30">Luxury</span>
+              <span class="px-3 py-1 bg-[#F8F5EE]/90 backdrop-blur text-[#001730] text-xs font-medium rounded-full">Romance</span>
+            </div>
+            <h3 class="absolute bottom-4 left-4 text-2xl font-serif text-[#F8F5EE] tracking-tight">Santorini</h3>
+          </div>
+          <div class="p-6">
+            <p class="text-[#001730] text-sm mb-6 leading-relaxed">
+              Experience unparalleled privacy in cliffside villas. A curated 7-day escape with private yacht charters and exclusive dining.
+            </p>
+            <div class="flex items-center justify-between mt-auto">
+              <div class="text-[#8A9BB0] text-xs flex gap-3">
+                <span class="flex items-center gap-1"><iconify-icon icon="solar:calendar-linear"></iconify-icon> 7 Days</span>
+                <span class="flex items-center gap-1"><iconify-icon icon="solar:star-bold" class="text-[#f2a900]"></iconify-icon> 4.9</span>
+              </div>
+              <a href="#" class="text-[#001730] text-sm font-medium hover:text-[#f2a900] flex items-center gap-1 group/link transition-colors">
+                View Listings <iconify-icon icon="solar:arrow-right-linear" class="group-hover/link:translate-x-1 transition-transform"></iconify-icon>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="group bg-[#F8F5EE] rounded-2xl overflow-hidden shadow-lg border border-[#8A9BB0]/10" data-dest-id="kyoto" data-region="asia" data-price="premium">
+          <div class="relative h-64 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&amp;fit=crop&amp;q=80&amp;w=800" alt="Kyoto temple" loading="lazy" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+            <div class="absolute inset-0 bg-gradient-to-t from-[#001730]/80 via-transparent to-transparent"></div>
+            <div class="absolute top-4 left-4 flex gap-2">
+              <span class="px-3 py-1 bg-[#001730]/80 backdrop-blur text-[#f2a900] text-xs font-medium rounded-full border border-[#f2a900]/30">Culture</span>
+              <span class="px-3 py-1 bg-[#F8F5EE]/90 backdrop-blur text-[#001730] text-xs font-medium rounded-full">Wellness</span>
+            </div>
+            <h3 class="absolute bottom-4 left-4 text-2xl font-serif text-[#F8F5EE] tracking-tight">Kyoto</h3>
+          </div>
+          <div class="p-6">
+            <p class="text-[#001730] text-sm mb-6 leading-relaxed">
+              Immerse yourself in ancient traditions. Exclusive ryokan stays, private tea ceremonies, and guided bamboo forest walks.
+            </p>
+            <div class="flex items-center justify-between mt-auto">
+              <div class="text-[#8A9BB0] text-xs flex gap-3">
+                <span class="flex items-center gap-1"><iconify-icon icon="solar:calendar-linear"></iconify-icon> 10 Days</span>
+                <span class="flex items-center gap-1"><iconify-icon icon="solar:star-bold" class="text-[#f2a900]"></iconify-icon> 4.8</span>
+              </div>
+              <a href="#" class="text-[#001730] text-sm font-medium hover:text-[#f2a900] flex items-center gap-1 group/link transition-colors">
+                View Listings <iconify-icon icon="solar:arrow-right-linear" class="group-hover/link:translate-x-1 transition-transform"></iconify-icon>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="group bg-[#F8F5EE] rounded-2xl overflow-hidden shadow-lg border border-[#8A9BB0]/10" data-dest-id="amalfi" data-region="europe" data-price="luxury">
+          <div class="relative h-64 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1612278675615-7b093b07772d?auto=format&amp;fit=crop&amp;q=80&amp;w=800" alt="Amalfi coast" loading="lazy" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+            <div class="absolute inset-0 bg-gradient-to-t from-[#001730]/80 via-transparent to-transparent"></div>
+            <div class="absolute top-4 left-4 flex gap-2">
+              <span class="px-3 py-1 bg-[#001730]/80 backdrop-blur text-[#f2a900] text-xs font-medium rounded-full border border-[#f2a900]/30">Luxury</span>
+              <span class="px-3 py-1 bg-[#F8F5EE]/90 backdrop-blur text-[#001730] text-xs font-medium rounded-full">Culinary</span>
+            </div>
+            <h3 class="absolute bottom-4 left-4 text-2xl font-serif text-[#F8F5EE] tracking-tight">Amalfi Coast</h3>
+          </div>
+          <div class="p-6">
+            <p class="text-[#001730] text-sm mb-6 leading-relaxed">
+              Cliffside luxury resorts, private Michelin-star dining, and vintage Riva boat tours along the Italian Riviera.
+            </p>
+            <div class="flex items-center justify-between mt-auto">
+              <div class="text-[#8A9BB0] text-xs flex gap-3">
+                <span class="flex items-center gap-1"><iconify-icon icon="solar:calendar-linear"></iconify-icon> 8 Days</span>
+                <span class="flex items-center gap-1"><iconify-icon icon="solar:star-bold" class="text-[#f2a900]"></iconify-icon> 4.9</span>
+              </div>
+              <a href="#" class="text-[#001730] text-sm font-medium hover:text-[#f2a900] flex items-center gap-1 group/link transition-colors">
+                View Listings <iconify-icon icon="solar:arrow-right-linear" class="group-hover/link:translate-x-1 transition-transform"></iconify-icon>
+              </a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Discover Iconic Places (Masonry) -->
+    <section class="mt-24 pt-10 border-t border-[#8A9BB0]/20">
+      <div class="text-center mb-12">
+        <span class="text-xs font-medium text-[#8A9BB0] uppercase tracking-wider">The World's Finest</span>
+        <h2 class="text-4xl lg:text-5xl font-serif tracking-tight mt-3 text-[#F8F5EE]">
+          Discover Iconic Places
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        
+        <!-- Large Hero Tile -->
+        <article class="md:col-span-2 lg:col-span-2 overflow-hidden bg-center hover:scale-[1.01] hover:shadow-2xl transition-all duration-500 group relative rounded-3xl min-h-[450px]" data-dest-id="paris" data-price-range="premium" data-region="europe">
+          <img src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&amp;fit=crop&amp;q=80&amp;w=1600" alt="Paris" loading="lazy" class="absolute inset-0 w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-[#001730]/90 via-[#001730]/20 to-transparent"></div>
+          
+          <div class="absolute top-6 right-6 flex gap-2">
+            <button class="bg-[#F8F5EE]/10 backdrop-blur border border-[#F8F5EE]/30 p-2.5 rounded-full text-[#F8F5EE] hover:bg-[#f2a900] hover:text-[#001730] hover:border-[#f2a900] transition-colors" aria-label="Save">
+              <iconify-icon icon="solar:bookmark-linear" width="20" height="20"></iconify-icon>
+            </button>
+            <button class="bg-[#F8F5EE]/10 backdrop-blur border border-[#F8F5EE]/30 p-2.5 rounded-full text-[#F8F5EE] hover:bg-[#f2a900] hover:text-[#001730] hover:border-[#f2a900] transition-colors" aria-label="Compare">
+              <iconify-icon icon="solar:scale-linear" width="20" height="20"></iconify-icon>
+            </button>
+          </div>
+
+          <div class="absolute bottom-8 left-8 right-8">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <h3 class="text-4xl font-serif text-[#F8F5EE] tracking-tight mb-2">Paris, France</h3>
+                <p class="text-sm text-[#F8F5EE]/80 max-w-md">Private Louvre tours, palace hotels, and high-fashion shopping experiences.</p>
+              </div>
+              <div class="text-right">
+                <div class="inline-flex items-center gap-1 bg-[#f2a900] text-[#001730] px-3 py-1 rounded-full text-sm font-medium mb-2">
+                  <iconify-icon icon="solar:star-bold"></iconify-icon> 4.9
+                </div>
+                <div class="text-[#F8F5EE] text-sm">From $3,500</div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Small Tile 1 -->
+        <article class="overflow-hidden hover:scale-[1.02] hover:shadow-2xl transition-all duration-500 group relative rounded-3xl min-h-[450px]" data-dest-id="maldives" data-price-range="luxury" data-region="islands">
+          <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&amp;fit=crop&amp;q=80&amp;w=800" alt="Maldives" loading="lazy" class="absolute inset-0 w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-[#001730]/90 via-[#001730]/20 to-transparent"></div>
+          
+          <div class="absolute top-6 right-6">
+            <button class="bg-[#F8F5EE]/10 backdrop-blur border border-[#F8F5EE]/30 p-2 rounded-full text-[#F8F5EE] hover:bg-[#f2a900] hover:text-[#001730] hover:border-[#f2a900] transition-colors">
+              <iconify-icon icon="solar:bookmark-linear" width="18" height="18"></iconify-icon>
+            </button>
+          </div>
+
+          <div class="absolute bottom-6 left-6 right-6">
+            <h3 class="text-2xl font-serif text-[#F8F5EE] tracking-tight mb-1">Maldives</h3>
+            <p class="text-xs text-[#F8F5EE]/80 mb-3">Overwater luxury villas</p>
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-medium text-[#f2a900]">From $5,200</span>
+              <div class="flex items-center gap-1 text-[#F8F5EE] text-xs"><iconify-icon icon="solar:star-bold" class="text-[#f2a900]"></iconify-icon> 5.0</div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Pricing / Choose Your Journey -->
+    <section class="mt-24 pt-10">
+      <div class="text-center mb-10">
+        <span class="text-xs font-medium text-[#8A9BB0] uppercase tracking-wider">Transparent Planning</span>
+        <h2 class="text-4xl lg:text-5xl font-serif tracking-tight mt-3 text-[#F8F5EE]">
+          Choose Your Journey
+        </h2>
+      </div>
+
+      <div class="flex justify-center mb-12">
+        <div class="inline-flex bg-[#001730] border border-[#8A9BB0]/30 rounded-full p-1">
+          <button class="px-6 py-2 rounded-full bg-[#F8F5EE] text-[#001730] text-sm font-medium shadow-sm">One-Time Booking</button>
+          <button class="px-6 py-2 rounded-full text-[#8A9BB0] hover:text-[#F8F5EE] text-sm font-medium transition-colors">Bespoke Planning</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        
+        <!-- Explorer -->
+        <article class="bg-[#F8F5EE] border border-[#8A9BB0]/20 rounded-3xl p-8 hover:-translate-y-2 transition-transform duration-300">
+          <h3 class="text-2xl font-serif text-[#001730] tracking-tight">Explorer</h3>
+          <p class="mt-2 text-sm text-[#8A9BB0]">Premium introductory experience</p>
+          <div class="mt-6 mb-8">
+            <div class="flex items-baseline gap-1">
+              <span class="text-4xl font-serif text-[#001730]">$2,500</span>
+              <span class="text-sm text-[#8A9BB0]">/trip</span>
+            </div>
+          </div>
+          <ul class="space-y-4 mb-8 text-sm text-[#001730]">
+            <li class="flex gap-3"><iconify-icon icon="solar:check-circle-linear" class="text-[#f2a900]" width="20"></iconify-icon> 4/5 Star Accommodations</li>
+            <li class="flex gap-3"><iconify-icon icon="solar:check-circle-linear" class="text-[#f2a900]" width="20"></iconify-icon> Essential AI Itinerary</li>
+            <li class="flex gap-3"><iconify-icon icon="solar:check-circle-linear" class="text-[#f2a900]" width="20"></iconify-icon> Shared Transfers</li>
+          </ul>
+          <button class="w-full py-3 rounded-full border border-[#001730] text-[#001730] font-medium hover:bg-[#001730] hover:text-[#F8F5EE] transition-colors">Select Plan</button>
+        </article>
+
+        <!-- Adventurer (Featured) -->
+        <article class="bg-[#001730] border-2 border-[#f2a900] rounded-3xl p-8 relative hover:-translate-y-2 transition-transform duration-300 shadow-2xl">
+          <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-[#f2a900] text-[#001730] px-4 py-1 rounded-full text-xs font-bold uppercase tracking-wide">
+            Most Popular
+          </div>
+          <h3 class="text-2xl font-serif text-[#F8F5EE] tracking-tight">Adventurer</h3>
+          <p class="mt-2 text-sm text-[#8A9BB0]">The quintessential luxury standard</p>
+          <div class="mt-6 mb-8">
+            <div class="flex items-baseline gap-1">
+              <span class="text-4xl font-serif text-[#F8F5EE]">$5,800</span>
+              <span class="text-sm text-[#8A9BB0]">/trip</span>
+            </div>
+          </div>
+          <ul class="space-y-4 mb-8 text-sm text-[#F8F5EE]">
+            <li class="flex gap-3"><iconify-icon icon="solar:check-circle-linear" class="text-[#f2a900]" width="20"></iconify-icon> 5 Star Boutique Hotels</li>
+            <li class="flex gap-3"><iconify-icon icon="solar:check-circle-linear" class="text-[#f2a900]" width="20"></iconify-icon> Premium AI &amp; Human Support</li>
+            <li class="flex gap-3"><iconify-icon icon="solar:check-circle-linear" class="text-[#f2a900]" width="20"></iconify-icon> Private Transfers</li>
+            <li class="flex gap-3"><iconify-icon icon="solar:check-circle-linear" class="text-[#f2a900]" width="20"></iconify-icon> 2 Exclusive Guided Tours</li>
+          </ul>
+          <button class="w-full py-3 rounded-full bg-[#f2a900] text-[#001730] font-medium hover:bg-[#d99700] transition-colors shadow-lg">Start Journey</button>
+        </article>
+
+        <!-- Luxury -->
+        <article class="bg-[#F8F5EE] border border-[#8A9BB0]/20 rounded-3xl p-8 hover:-translate-y-2 transition-transform duration-300">
+          <h3 class="text-2xl font-serif text-[#001730] tracking-tight">First Class</h3>
+          <p class="mt-2 text-sm text-[#8A9BB0]">Uncompromised exclusivity</p>
+          <div class="mt-6 mb-8">
+            <div class="flex items-baseline gap-1">
+              <span class="text-4xl font-serif text-[#001730]">$12k+</span>
+              <span class="text-sm text-[#8A9BB0]">/trip</span>
+            </div>
+          </div>
+          <ul class="space-y-4 mb-8 text-sm text-[#001730]">
+            <li class="flex gap-3"><iconify-icon icon="solar:check-circle-linear" class="text-[#f2a900]" width="20"></iconify-icon> Private Villas &amp; Estates</li>
+            <li class="flex gap-3"><iconify-icon icon="solar:check-circle-linear" class="text-[#f2a900]" width="20"></iconify-icon> 24/7 Dedicated Human Agent</li>
+            <li class="flex gap-3"><iconify-icon icon="solar:check-circle-linear" class="text-[#f2a900]" width="20"></iconify-icon> Helicopter/Yacht Charters</li>
+          </ul>
+          <button class="w-full py-3 rounded-full border border-[#001730] text-[#001730] font-medium hover:bg-[#001730] hover:text-[#F8F5EE] transition-colors">Request Invite</button>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Community Stories -->
+    <section class="mt-24 pt-10 pb-20">
+      <div class="text-center mb-12">
+        <span class="text-xs font-medium text-[#8A9BB0] uppercase tracking-wider">Testimonials</span>
+        <h2 class="text-4xl lg:text-5xl font-serif tracking-tight mt-3 text-[#F8F5EE]">
+          Stories from Our Members
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Story 1 -->
+        <article class="bg-[#F8F5EE] border border-[#8A9BB0]/10 rounded-2xl p-8 relative">
+          <iconify-icon icon="solar:quote-right-linear" width="48" height="48" class="absolute top-6 right-6 text-[#001730]/5"></iconify-icon>
+          <div class="flex gap-1 mb-6">
+            <iconify-icon icon="solar:star-bold" class="text-[#f2a900]"></iconify-icon>
+            <iconify-icon icon="solar:star-bold" class="text-[#f2a900]"></iconify-icon>
+            <iconify-icon icon="solar:star-bold" class="text-[#f2a900]"></iconify-icon>
+            <iconify-icon icon="solar:star-bold" class="text-[#f2a900]"></iconify-icon>
+            <iconify-icon icon="solar:star-bold" class="text-[#f2a900]"></iconify-icon>
+          </div>
+          <p class="text-[#001730] mb-6 italic font-serif text-lg leading-relaxed">
+            "The AI concierge perfectly understood our preference for secluded luxury. The Amalfi Coast villa was beyond our wildest expectations."
+          </p>
+          <div class="flex items-center gap-4">
+            <div class="w-10 h-10 rounded-full bg-[#8A9BB0]/30 overflow-hidden">
+               <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&amp;fit=crop&amp;w=100&amp;q=80" alt="Reviewer" class="w-full h-full object-cover">
+            </div>
+            <div>
+              <div class="text-sm font-bold text-[#001730]">Eleanor V.</div>
+              <a href="#" class="text-xs text-[#f2a900] hover:underline">Read Case Study →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Story 2 -->
+        <article class="bg-[#F8F5EE] border border-[#8A9BB0]/10 rounded-2xl p-8 relative">
+          <iconify-icon icon="solar:quote-right-linear" width="48" height="48" class="absolute top-6 right-6 text-[#001730]/5"></iconify-icon>
+          <div class="flex gap-1 mb-6">
+            <iconify-icon icon="solar:star-bold" class="text-[#f2a900]"></iconify-icon>
+            <iconify-icon icon="solar:star-bold" class="text-[#f2a900]"></iconify-icon>
+            <iconify-icon icon="solar:star-bold" class="text-[#f2a900]"></iconify-icon>
+            <iconify-icon icon="solar:star-bold" class="text-[#f2a900]"></iconify-icon>
+            <iconify-icon icon="solar:star-bold" class="text-[#f2a900]"></iconify-icon>
+          </div>
+          <p class="text-[#001730] mb-6 italic font-serif text-lg leading-relaxed">
+            "We wanted authentic culture in Kyoto without sacrificing first-class comfort. Globerto delivered flawlessly."
+          </p>
+          <div class="flex items-center gap-4">
+            <div class="w-10 h-10 rounded-full bg-[#8A9BB0]/30 overflow-hidden">
+               <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&amp;fit=crop&amp;w=100&amp;q=80" alt="Reviewer" class="w-full h-full object-cover">
+            </div>
+            <div>
+              <div class="text-sm font-bold text-[#001730]">Julian &amp; Mark</div>
+              <a href="#" class="text-xs text-[#f2a900] hover:underline">Read Case Study →</a>
+            </div>
+          </div>
+        </article>
+        
+        <!-- Story 3 -->
+        <article class="bg-[#F8F5EE] border border-[#8A9BB0]/10 rounded-2xl p-8 relative">
+          <iconify-icon icon="solar:quote-right-linear" width="48" height="48" class="absolute top-6 right-6 text-[#001730]/5"></iconify-icon>
+          <div class="flex gap-1 mb-6">
+            <iconify-icon icon="solar:star-bold" class="text-[#f2a900]"></iconify-icon>
+            <iconify-icon icon="solar:star-bold" class="text-[#f2a900]"></iconify-icon>
+            <iconify-icon icon="solar:star-bold" class="text-[#f2a900]"></iconify-icon>
+            <iconify-icon icon="solar:star-bold" class="text-[#f2a900]"></iconify-icon>
+            <iconify-icon icon="solar:star-bold" class="text-[#f2a900]"></iconify-icon>
+          </div>
+          <p class="text-[#001730] mb-6 italic font-serif text-lg leading-relaxed">
+            "The real-time updates were a lifesaver. When our flight changed, the AI had already rearranged our private transfer."
+          </p>
+          <div class="flex items-center gap-4">
+            <div class="w-10 h-10 rounded-full bg-[#8A9BB0]/30 overflow-hidden">
+               <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&amp;fit=crop&amp;w=100&amp;q=80" alt="Reviewer" class="w-full h-full object-cover">
+            </div>
+            <div>
+              <div class="text-sm font-bold text-[#001730]">Sophia L.</div>
+              <a href="#" class="text-xs text-[#f2a900] hover:underline">Read Case Study →</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-[#001730] border-t border-[#8A9BB0]/20 pt-16 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 mb-12">
+        <div class="col-span-2 lg:col-span-2">
+          <a href="#" class="inline-flex items-center gap-2 text-2xl font-serif text-[#F8F5EE] tracking-tight mb-4">
+            <iconify-icon icon="solar:globus-linear" class="text-[#f2a900]" width="28" height="28"></iconify-icon>
+            Globerto
+          </a>
+          <p class="text-sm text-[#8A9BB0] max-w-sm">
+            Your private AI travel concierge, crafting uncompromised luxury journeys to the world's most breathtaking destinations.
+          </p>
+        </div>
+        <div>
+          <h4 class="text-[#F8F5EE] font-serif mb-4">Destinations</h4>
+          <ul class="space-y-2 text-sm text-[#8A9BB0]">
+            <li><a href="#" class="hover:text-[#f2a900] transition-colors">Europe</a></li>
+            <li><a href="#" class="hover:text-[#f2a900] transition-colors">Asia Pacific</a></li>
+            <li><a href="#" class="hover:text-[#f2a900] transition-colors">Americas</a></li>
+            <li><a href="#" class="hover:text-[#f2a900] transition-colors">Private Islands</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-[#F8F5EE] font-serif mb-4">Globerto AI</h4>
+          <ul class="space-y-2 text-sm text-[#8A9BB0]">
+            <li><a href="#" onclick="document.dispatchEvent(new CustomEvent('globerto:ai:open'))" class="hover:text-[#f2a900] transition-colors">Open Concierge</a></li>
+            <li><a href="#" class="hover:text-[#f2a900] transition-colors">How it works</a></li>
+            <li><a href="#" class="hover:text-[#f2a900] transition-colors">Privacy &amp; Data</a></li>
+            <li><a href="#" class="hover:text-[#f2a900] transition-colors">Human Support</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-[#F8F5EE] font-serif mb-4">Company</h4>
+          <ul class="space-y-2 text-sm text-[#8A9BB0]">
+            <li><a href="#" class="hover:text-[#f2a900] transition-colors">About Us</a></li>
+            <li><a href="#" class="hover:text-[#f2a900] transition-colors">Advertise</a></li>
+            <li><a href="#" class="hover:text-[#f2a900] transition-colors">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-[#8A9BB0]/20 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+        <p class="text-xs text-[#8A9BB0]">© 2024 Globerto Travel. All rights reserved.</p>
+        <div class="flex gap-4">
+          <a href="#" class="text-[#8A9BB0] hover:text-[#f2a900]"><iconify-icon icon="solar:hashtag-linear" width="20"></iconify-icon></a>
+          <a href="#" class="text-[#8A9BB0] hover:text-[#f2a900]"><iconify-icon icon="solar:map-arrow-up-linear" width="20"></iconify-icon></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+<!-- AI Drawer & Floating FAB -->
+<!-- Floating Button -->
+<button id="globerto-ai-button" onclick="document.dispatchEvent(new CustomEvent('globerto:ai:open'))" class="fixed bottom-6 right-6 z-40 bg-[#f2a900] text-[#001730] p-4 rounded-full shadow-2xl hover:scale-110 transition-transform flex items-center justify-center focus:outline-none focus:ring-4 focus:ring-[#f2a900]/50" aria-label="Open AI Concierge">
+  <iconify-icon icon="solar:chat-round-dots-linear" width="28" height="28"></iconify-icon>
+</button>
+
+<!-- Drawer Container -->
+<div id="globerto-ai-overlay" class="fixed inset-0 bg-[#001730]/60 backdrop-blur-sm z-50 opacity-0 pointer-events-none transition-opacity duration-300" onclick="document.dispatchEvent(new CustomEvent('globerto:ai:close'))"></div>
+
+<aside id="globerto-ai-drawer" role="dialog" aria-label="AI Concierge" aria-hidden="true" class="fixed top-0 right-0 w-full max-w-md h-full bg-[#001730] border-l border-[#8A9BB0]/20 z-50 transform translate-x-full transition-transform duration-500 ease-in-out flex flex-col shadow-[-20px_0_50px_rgba(0,0,0,0.5)]">
+  
+  <!-- Header -->
+  <div class="p-6 border-b border-[#8A9BB0]/20 flex justify-between items-center bg-[#001730]">
+    <div class="flex items-center gap-3">
+      <div class="bg-[#f2a900] text-[#001730] p-2 rounded-full flex items-center justify-center">
+        <iconify-icon icon="solar:magic-stick-3-linear" width="20" height="20"></iconify-icon>
+      </div>
+      <div>
+        <h2 class="font-serif text-[#F8F5EE] text-xl">Globerto</h2>
+        <p class="text-[10px] text-[#8A9BB0] uppercase tracking-widest">Online</p>
+      </div>
+    </div>
+    <button onclick="document.dispatchEvent(new CustomEvent('globerto:ai:close'))" class="text-[#8A9BB0] hover:text-[#f2a900] transition-colors focus:outline-none focus:ring-2 focus:ring-[#f2a900] rounded-full p-1" aria-label="Close">
+      <iconify-icon icon="solar:close-circle-linear" width="28" height="28"></iconify-icon>
+    </button>
+  </div>
+
+  <!-- Chat Area -->
+  <div id="globerto-chat-history" class="flex-1 overflow-y-auto p-6 space-y-6 ai-scroll bg-gradient-to-b from-[#001730] to-[#0A2440]">
+    <!-- Welcome Message -->
+    <div class="flex justify-start">
+      <div class="bg-gradient-to-br from-[#1a2d42] to-[#001730] border border-[#8A9BB0]/20 rounded-2xl rounded-tl-sm px-5 py-4 max-w-[90%] text-sm text-[#F8F5EE] shadow-lg">
+        Good day. I am Globerto, your private AI concierge. How may I orchestrate your next luxury journey?
+      </div>
+    </div>
+    
+    <!-- Skeleton loader (hidden by default) -->
+    <div id="globerto-typing-skeleton" class="hidden flex justify-start">
+      <div class="bg-[#1a2d42] border border-[#8A9BB0]/20 rounded-2xl rounded-tl-sm px-5 py-4 flex gap-1 items-center">
+        <span class="w-2 h-2 rounded-full bg-[#f2a900] animate-bounce"></span>
+        <span class="w-2 h-2 rounded-full bg-[#f2a900] animate-bounce" style="animation-delay: 0.1s"></span>
+        <span class="w-2 h-2 rounded-full bg-[#f2a900] animate-bounce" style="animation-delay: 0.2s"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Input Area -->
+  <div class="p-6 border-t border-[#8A9BB0]/20 bg-[#001730]">
+    <!-- Suggested Actions -->
+    <div class="flex gap-2 overflow-x-auto ai-scroll pb-3 mb-2">
+      <button class="flex-shrink-0 text-xs text-[#8A9BB0] border border-[#8A9BB0]/30 rounded-full px-3 py-1.5 hover:border-[#f2a900] hover:text-[#f2a900] transition-colors">Request Human Agent</button>
+      <button class="flex-shrink-0 text-xs text-[#8A9BB0] border border-[#8A9BB0]/30 rounded-full px-3 py-1.5 hover:border-[#f2a900] hover:text-[#f2a900] transition-colors">Save to My Trips</button>
+    </div>
+    
+    <form id="globerto-ai-form" class="relative flex items-center" onsubmit="handleChatSubmit(event)">
+      <input type="text" id="globerto-chat-input" placeholder="Message Globerto..." class="w-full bg-[#1a2d42] border border-[#8A9BB0]/30 text-[#F8F5EE] rounded-full pl-5 pr-12 py-3.5 focus:outline-none focus:border-[#f2a900] focus:ring-1 focus:ring-[#f2a900] transition-colors placeholder:text-[#8A9BB0]/60">
+      <button type="submit" class="absolute right-2 text-[#f2a900] bg-[#f2a900]/10 p-2 rounded-full hover:bg-[#f2a900] hover:text-[#001730] transition-colors focus:outline-none">
+        <iconify-icon icon="solar:map-arrow-up-linear" width="20" height="20"></iconify-icon>
+      </button>
+    </form>
+  </div>
+
+</aside>
+
+<script>
+  // Simple AI Drawer Logic
+  const drawer = document.getElementById('globerto-ai-drawer');
+  const overlay = document.getElementById('globerto-ai-overlay');
+  const chatHistory = document.getElementById('globerto-chat-history');
+  const typingSkeleton = document.getElementById('globerto-typing-skeleton');
+  const heroSearch = document.getElementById('globerto-hero-search');
+  const chatInput = document.getElementById('globerto-chat-input');
+
+  document.addEventListener('globerto:ai:open', (e) => {
+    drawer.classList.remove('translate-x-full');
+    overlay.classList.remove('opacity-0', 'pointer-events-none');
+    drawer.setAttribute('aria-hidden', 'false');
+    chatInput.focus();
+
+    if(e.detail && e.detail.query) {
+      addUserMessage(e.detail.query);
+      simulateAIResponse();
+    }
+  });
+
+  document.addEventListener('globerto:ai:close', () => {
+    drawer.classList.add('translate-x-full');
+    overlay.classList.add('opacity-0', 'pointer-events-none');
+    drawer.setAttribute('aria-hidden', 'true');
+  });
+
+  // Hero Search integration
+  function handleHeroSearch() {
+    const val = heroSearch.value.trim();
+    if(val) {
+      document.dispatchEvent(new CustomEvent('globerto:ai:open', { detail: { query: val } }));
+      heroSearch.value = '';
+    } else {
+      document.dispatchEvent(new CustomEvent('globerto:ai:open'));
+    }
+  }
+
+  function fillHeroSearch(text) {
+    heroSearch.value = text;
+    handleHeroSearch();
+  }
+
+  heroSearch.addEventListener('keypress', (e) => {
+    if(e.key === 'Enter') handleHeroSearch();
+  });
+
+  // Drawer Chat Logic
+  function handleChatSubmit(e) {
+    e.preventDefault();
+    const val = chatInput.value.trim();
+    if(!val) return;
+    
+    addUserMessage(val);
+    chatInput.value = '';
+    simulateAIResponse();
+  }
+
+  function addUserMessage(text) {
+    const msg = document.createElement('div');
+    msg.className = 'flex justify-end';
+    msg.innerHTML = `<div class="bg-[#F8F5EE]/10 border border-[#F8F5EE]/10 rounded-2xl rounded-tr-sm px-5 py-3 max-w-[85%] text-sm text-[#F8F5EE]">${text}</div>`;
+    chatHistory.insertBefore(msg, typingSkeleton);
+    scrollToBottom();
+  }
+
+  function simulateAIResponse() {
+    typingSkeleton.classList.remove('hidden');
+    scrollToBottom();
+
+    setTimeout(() => {
+      typingSkeleton.classList.add('hidden');
+      const msg = document.createElement('div');
+      msg.className = 'flex justify-start';
+      msg.innerHTML = `
+        <div class="bg-gradient-to-br from-[#f2a900]/20 to-[#f2a900]/5 border border-[#f2a900]/30 rounded-2xl rounded-tl-sm px-5 py-4 max-w-[90%] text-sm text-[#F8F5EE] shadow-lg">
+          <p class="mb-2">An excellent choice. I am compiling a bespoke itinerary now. Would you prefer a focus on culinary experiences, wellness, or private guided history?</p>
+          <div class="mt-3 flex flex-wrap gap-2">
+            <button class="text-xs bg-[#f2a900] text-[#001730] px-3 py-1.5 rounded-full font-medium hover:bg-[#d99700]">Culinary</button>
+            <button class="text-xs bg-[#001730] text-[#f2a900] border border-[#f2a900] px-3 py-1.5 rounded-full hover:bg-[#f2a900] hover:text-[#001730]">Wellness</button>
+          </div>
+        </div>`;
+      chatHistory.insertBefore(msg, typingSkeleton);
+      scrollToBottom();
+    }, 1500);
+  }
+
+  function scrollToBottom() {
+    chatHistory.scrollTop = chatHistory.scrollHeight;
+  }
+</script>
+
+
+</body></html>
